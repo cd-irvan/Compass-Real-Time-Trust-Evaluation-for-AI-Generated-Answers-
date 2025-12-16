@@ -1,0 +1,297 @@
+/* DataVoid Detector - Google Search Styles v3.0 */
+/* Apple-inspired minimalist design */
+
+/* ============================================================================
+   VARIABLES
+   ============================================================================ */
+
+.dv-card {
+  --dv-bg: rgba(255, 255, 255, 0.95);
+  --dv-bg-secondary: rgba(0, 0, 0, 0.04);
+  --dv-text: rgba(0, 0, 0, 0.88);
+  --dv-text-secondary: rgba(0, 0, 0, 0.5);
+  --dv-text-tertiary: rgba(0, 0, 0, 0.35);
+  --dv-border: rgba(0, 0, 0, 0.08);
+  --dv-green: #34C759;
+  --dv-yellow: #FF9F0A;
+  --dv-red: #FF3B30;
+  --dv-blue: #007AFF;
+  --dv-radius: 12px;
+  --dv-font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ============================================================================
+   CARD CONTAINER
+   ============================================================================ */
+
+.dv-card {
+  margin: 16px 0;
+  background: var(--dv-bg);
+  border-radius: var(--dv-radius);
+  border: 1px solid var(--dv-border);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  font-family: var(--dv-font);
+  overflow: hidden;
+  animation: dv-appear 0.3s ease-out;
+}
+
+@keyframes dv-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================================
+   HEADER
+   ============================================================================ */
+
+.dv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--dv-border);
+}
+
+.dv-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dv-text);
+  letter-spacing: -0.2px;
+}
+
+.dv-close {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dv-text-tertiary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.dv-close:hover {
+  background: var(--dv-bg-secondary);
+  color: var(--dv-text-secondary);
+}
+
+/* ============================================================================
+   BODY
+   ============================================================================ */
+
+.dv-body {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ============================================================================
+   VERDICT
+   ============================================================================ */
+
+.dv-verdict {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.dv-verdict.trust-high {
+  background: rgba(52, 199, 89, 0.1);
+}
+
+.dv-verdict.trust-medium {
+  background: rgba(255, 159, 10, 0.1);
+}
+
+.dv-verdict.trust-low {
+  background: rgba(255, 59, 48, 0.1);
+}
+
+.dv-verdict-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.trust-high .dv-verdict-icon {
+  background: var(--dv-green);
+  color: #fff;
+}
+
+.trust-medium .dv-verdict-icon {
+  background: var(--dv-yellow);
+  color: #000;
+}
+
+.trust-low .dv-verdict-icon {
+  background: var(--dv-red);
+  color: #fff;
+}
+
+.dv-verdict-text {
+  flex: 1;
+}
+
+.dv-verdict-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dv-text);
+  letter-spacing: -0.2px;
+}
+
+.dv-verdict-subtitle {
+  font-size: 12px;
+  color: var(--dv-text-secondary);
+  margin-top: 2px;
+}
+
+/* ============================================================================
+   QUERY
+   ============================================================================ */
+
+.dv-query {
+  font-size: 12px;
+  color: var(--dv-text-secondary);
+  line-height: 1.4;
+  font-style: italic;
+}
+
+/* ============================================================================
+   SOURCE SUMMARY
+   ============================================================================ */
+
+.dv-source-summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.dv-stat {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.dv-stat.good {
+  color: var(--dv-green);
+}
+
+.dv-stat.caution {
+  color: var(--dv-yellow);
+}
+
+.dv-divider {
+  color: var(--dv-text-tertiary);
+  font-size: 10px;
+}
+
+/* ============================================================================
+   LOADING
+   ============================================================================ */
+
+.dv-loading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  color: var(--dv-text-secondary);
+  font-size: 13px;
+}
+
+.dv-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--dv-border);
+  border-top-color: var(--dv-blue);
+  border-radius: 50%;
+  animation: dv-spin 0.8s linear infinite;
+}
+
+@keyframes dv-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================================
+   DARK MODE (Google dark theme)
+   ============================================================================ */
+
+@media (prefers-color-scheme: dark) {
+  .dv-card {
+    --dv-bg: rgba(32, 33, 36, 0.95);
+    --dv-bg-secondary: rgba(255, 255, 255, 0.06);
+    --dv-text: rgba(255, 255, 255, 0.88);
+    --dv-text-secondary: rgba(255, 255, 255, 0.55);
+    --dv-text-tertiary: rgba(255, 255, 255, 0.35);
+    --dv-border: rgba(255, 255, 255, 0.08);
+    --dv-green: #30D158;
+    --dv-yellow: #FFD60A;
+    --dv-red: #FF453A;
+    --dv-blue: #0A84FF;
+  }
+  
+  .dv-card {
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  }
+  
+  .dv-verdict.trust-high {
+    background: rgba(48, 209, 88, 0.12);
+  }
+  
+  .dv-verdict.trust-medium {
+    background: rgba(255, 214, 10, 0.12);
+  }
+  
+  .dv-verdict.trust-low {
+    background: rgba(255, 69, 58, 0.12);
+  }
+}
+
+/* Google's dark mode class detection */
+html[dark="true"] .dv-card,
+body.srp .dv-card[data-darkmode="true"] {
+  --dv-bg: rgba(32, 33, 36, 0.95);
+  --dv-bg-secondary: rgba(255, 255, 255, 0.06);
+  --dv-text: rgba(255, 255, 255, 0.88);
+  --dv-text-secondary: rgba(255, 255, 255, 0.55);
+  --dv-text-tertiary: rgba(255, 255, 255, 0.35);
+  --dv-border: rgba(255, 255, 255, 0.08);
+}
+
+/* ============================================================================
+   RESPONSIVE
+   ============================================================================ */
+
+@media (max-width: 600px) {
+  .dv-card {
+    margin: 12px 0;
+    border-radius: 10px;
+  }
+  
+  .dv-verdict {
+    padding: 10px;
+  }
+  
+  .dv-verdict-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+}

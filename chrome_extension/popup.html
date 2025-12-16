@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DataVoid Detector</title>
+  <style>
+    body {
+      width: 400px;
+      padding: 0;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: #f5f5f5;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .header p {
+      margin: 5px 0 0 0;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .version {
+      font-size: 10px;
+      opacity: 0.7;
+      margin-top: 4px;
+    }
+
+    .content {
+      padding: 20px;
+    }
+
+    .api-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: white;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .api-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .api-online { background: #4CAF50; }
+    .api-offline { background: #F44336; }
+    .api-warning { background: #FFC107; }
+
+    #lastAnalysis {
+      margin-bottom: 16px;
+    }
+
+    .status {
+      background: white;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .status-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .status-icon {
+      font-size: 24px;
+    }
+
+    .status-text {
+      flex: 1;
+    }
+
+    .status-label {
+      font-size: 11px;
+      color: #666;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .status-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    .category-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: white;
+    }
+
+    .category-1 { background: #4CAF50; }
+    .category-2 { background: #FFC107; }
+    .category-3 { background: #F44336; }
+
+    .legend {
+      background: white;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      margin-bottom: 16px;
+    }
+
+    .legend h3 {
+      margin: 0 0 12px 0;
+      font-size: 14px;
+      color: #333;
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .legend-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .legend-color {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .legend-text {
+      flex: 1;
+    }
+
+    .legend-label {
+      font-size: 12px;
+      color: #333;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .legend-description {
+      font-size: 11px;
+      color: #666;
+    }
+
+    .config-section {
+      background: white;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      margin-bottom: 16px;
+    }
+
+    .config-section h3 {
+      margin: 0 0 12px 0;
+      font-size: 14px;
+      color: #333;
+      font-weight: 600;
+    }
+
+    .config-section.collapsed .config-content {
+      display: none;
+    }
+
+    .config-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .config-toggle {
+      font-size: 12px;
+      color: #667eea;
+      font-weight: 600;
+    }
+
+    .config-content {
+      margin-top: 12px;
+    }
+
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    .input-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .input-label {
+      font-size: 11px;
+      color: #666;
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 12px;
+      font-family: monospace;
+      box-sizing: border-box;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .input-hint {
+      font-size: 10px;
+      color: #999;
+      margin-top: 4px;
+    }
+
+    .button {
+      width: 100%;
+      padding: 10px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 12px;
+    }
+
+    .button:hover {
+      background: #5568d3;
+    }
+
+    .button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    .save-status {
+      font-size: 11px;
+      color: #4CAF50;
+      margin-top: 8px;
+      text-align: center;
+      display: none;
+    }
+
+    .save-status.show {
+      display: block;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 11px;
+      color: #999;
+    }
+
+    .footer a {
+      color: #667eea;
+      text-decoration: none;
+    }
+
+    .no-data {
+      text-align: center;
+      padding: 40px 20px;
+      color: #999;
+    }
+
+    .no-data-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 10px;
+      background: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #666;
+    }
+
+    .tab.active {
+      background: #667eea;
+      color: white;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* ChatGPT Sources Styles */
+    .chatgpt-sources {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chatgpt-query-card {
+      background: white;
+      border-radius: 8px;
+      padding: 12px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      margin-bottom: 12px;
+    }
+
+    .chatgpt-query-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .chatgpt-query-icon {
+      font-size: 18px;
+    }
+
+    .chatgpt-query-text {
+      flex: 1;
+      font-size: 12px;
+      color: #333;
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chatgpt-source-count {
+      background: #667eea;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .chatgpt-sources-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .chatgpt-source-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      background: #f8f9fa;
+      border-radius: 6px;
+      font-size: 11px;
+      transition: background 0.2s;
+    }
+
+    .chatgpt-source-item:hover {
+      background: #eef0f2;
+    }
+
+    .chatgpt-source-favicon {
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .chatgpt-source-domain {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 500;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chatgpt-source-domain:hover {
+      text-decoration: underline;
+    }
+
+    .chatgpt-source-link {
+      color: #999;
+      text-decoration: none;
+      font-size: 12px;
+    }
+
+    .chatgpt-source-link:hover {
+      color: #667eea;
+    }
+
+    .chatgpt-no-search {
+      color: #999;
+      font-size: 11px;
+      font-style: italic;
+      padding: 8px;
+      background: #f8f9fa;
+      border-radius: 6px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🔍 DataVoid Detector</h1>
+    <p>AI-powered search quality analysis</p>
+    <div class="version">v2.2 - ChatGPT Integration</div>
+  </div>
+
+  <div class="content">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('status')">Google</button>
+      <button class="tab" onclick="switchTab('chatgpt')">ChatGPT</button>
+      <button class="tab" onclick="switchTab('settings')">Settings</button>
+    </div>
+
+    <!-- Status Tab -->
+    <div id="statusTab" class="tab-content active">
+      <div class="api-status" id="apiStatus">
+        <div class="api-dot api-offline"></div>
+        <span>Checking API...</span>
+      </div>
+
+      <div id="lastAnalysis"></div>
+
+      <div class="legend">
+        <h3>📊 Category Guide</h3>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #4CAF50;"></div>
+          <div class="legend-text">
+            <span class="legend-label">✅ Category 1</span>
+            <span class="legend-description">Information can be trusted</span>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #FFC107;"></div>
+          <div class="legend-text">
+            <span class="legend-label">⚠️ Category 2</span>
+            <span class="legend-description">Verification recommended</span>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #F44336;"></div>
+          <div class="legend-text">
+            <span class="legend-label">🚨 Category 3</span>
+            <span class="legend-description">Information cannot be trusted</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ChatGPT Tab -->
+    <div id="chatgptTab" class="tab-content">
+      <div id="chatgptStatus" class="api-status">
+        <div class="api-dot api-offline"></div>
+        <span>No ChatGPT data captured</span>
+      </div>
+      
+      <div id="chatgptContent">
+        <div class="no-data">
+          <div class="no-data-icon">💬</div>
+          <p>No ChatGPT search data</p>
+          <p style="font-size: 12px;">Open ChatGPT and ask a question that triggers web search</p>
+        </div>
+      </div>
+      
+      <div class="legend" style="margin-top: 16px;">
+        <h3>ℹ️ How it works</h3>
+        <p style="font-size: 12px; color: #666; line-height: 1.6; margin: 0;">
+          When ChatGPT uses web search to answer your questions, DataVoid captures 
+          the sources it retrieves. This helps you verify information and explore 
+          the original sources.
+        </p>
+      </div>
+    </div>
+
+    <!-- Settings Tab -->
+    <div id="settingsTab" class="tab-content">
+      <div class="config-section">
+        <div class="config-header">
+          <h3>⚙️ API Configuration</h3>
+        </div>
+        <div class="config-content">
+          <div class="input-group">
+            <label class="input-label">SerpAPI Key</label>
+            <input type="password" class="input-field" id="serpApiKey" placeholder="Enter your SerpAPI key">
+            <div class="input-hint">Get your free key at <a href="https://serpapi.com" target="_blank">serpapi.com</a></div>
+          </div>
+          <div class="input-group">
+            <label class="input-label">OpenAI API Key</label>
+            <input type="password" class="input-field" id="openaiApiKey" placeholder="Enter your OpenAI API key">
+            <div class="input-hint">Get your key at <a href="https://platform.openai.com" target="_blank">platform.openai.com</a></div>
+          </div>
+          <button class="button" id="saveKeys">Save API Keys</button>
+          <div class="save-status" id="saveStatus">✓ Keys saved successfully!</div>
+        </div>
+      </div>
+
+      <div class="config-section">
+        <h3>ℹ️ About</h3>
+        <p style="font-size: 12px; color: #666; line-height: 1.6; margin: 0;">
+          DataVoid Detector uses machine learning and AI to analyze search results and detect information gaps. 
+          The system uses SerpAPI to fetch search results, OpenAI GPT to evaluate source quality, and a Random Forest 
+          model to classify queries into three categories based on information reliability.
+          <br><br>
+          <strong>🚀 Serverless Mode:</strong> The ML model runs directly in your browser - no backend server required!
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Powered by Random Forest ML v8
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
